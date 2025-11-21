@@ -13,7 +13,7 @@ class UserController extends Controller
 {
     public function register(UserRegisterRequest $request): JsonResponse
     {
-        $data = $request->validate();
+        $data = $request->validated();
 
         if (User::where('username', $data['username'])->count() == 1) {
             throw new HttpResponseException(response([

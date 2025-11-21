@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
@@ -29,7 +30,7 @@ class UserRegisterRequest extends FormRequest
         ];
     }
 
-    protected function failedValidation(Validation|\Illuminate\Contracts\Validation\Validator $validator)
+    protected function failedValidation(Validator $validator)
     {
         throw new HttpResponseException(response([
             'errors' => $validator->getMessageBag(),
